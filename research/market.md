@@ -2,6 +2,23 @@
 
 Running file. Updated each run; newest entry first. Full sourced detail for each run is in `raw/`.
 
+## Run 2026-11-22 (week 2)
+
+Detail and sources: [raw/2026-11-22-market-changes.md](raw/2026-11-22-market-changes.md). Items marked confirmed were read on the vendor's GitHub releases page; the rest come from search summaries.
+
+- **OpenAI** released GPT-6.2 Astra and Sol in Codex on 17 Nov (unconfirmed). Codex CLI 0.171.0 (20 Nov, confirmed) exposes rate limits in the status line and fixes enterprise MCP sign-in without refresh tokens.
+- **Anthropic**: Claude Code 2.1.326–2.1.330 (16–20 Nov, confirmed) shipped managed-settings, hook and MCP sign-in fixes, a warning when managed hooks fail to load, and sign-in to organisations managed in an Enterprise Admin Console.
+- **Microsoft / GitHub** (17 Nov, unconfirmed): Agent 365 MCP server governance and an MCP firewall in preview; Copilot CLI Entra sign-in in preview; Copilot CLI adds a settings "Problems" tab (confirmed, prerelease).
+- **MCPJam** Inspector v3.22–v3.24 (confirmed): harness packs for Claude Code, Cursor and OpenCode; shared OAuth discovery.
+- **Vercel Board** (18 Nov, unconfirmed): a message board for agent sessions.
+- **Cognition** reported in talks to raise at a $75bn valuation (unconfirmed, not closed).
+- **Coming in December**: ChatGPT and Codex usage on Plus, Pro and Business becomes one shared allowance.
+- No acquisition or shutdown dated inside the week was found.
+
+Reading: big players are moving into MCP governance (Microsoft) and config self-checks (Anthropic, GitHub). That strengthens the "stop watching governance" call and puts pressure on Ringcheck.
+
+Market to stop watching: **approval and permission tooling for agents** (week 1: crowded; week 2: every SDK is patching fail-open gates in place and Microsoft shipped a firewall).
+
 ## Run 2026-11-15 (first run)
 
 Detail and source links: [raw/market-map.md](raw/market-map.md). Almost every price, funding and revenue figure there comes from web-search summaries of third-party pages, because vendor sites could not be opened from this environment. Only GitHub facts were read directly. Treat figures as unconfirmed unless the raw file marks them `[GH]`.

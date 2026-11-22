@@ -2,6 +2,71 @@
 
 Every idea ever pitched or killed, so nothing is pitched twice. Newest run first.
 
+## Run 2026-11-22 (week 2)
+
+Evidence: about 950 issues opened 2026-11-15 to 2026-11-22 across 30 repos, read through GitHub search; 16 verified records appended to `pains.csv` (ids `W2-…`). Market changes: [raw/2026-11-22-market-changes.md](raw/2026-11-22-market-changes.md).
+
+**No brand-new idea cleared 18/25 this week.** Fresh issues carry few reactions after only a few days, and the new themes (approval gates failing open, endpoint-detection tools killing agent CLIs, org plugin marketplaces) are either vendor fixes or single reports. The strongest move is a revision of AuthProbe, below.
+
+### Status changes to earlier ideas
+
+**AuthProbe → revised as "Connector Doctor". Score up from 18 to 21/25.**
+
+- What changed: ten different server operators reported in one week that their remote MCP server fails as a Claude connector while their own logs look healthy. A search shows the same symptom reported all year in one repo (anthropics/claude-ai-mcp issues #35, #64, #228, #406, #680, #905, #967, #1038), with known causes scattered across threads (bot-protection rules blocking Claude's user agent, token audience, refresh never attempted).
+- Revision: drop continuous monitoring and multi-client emulation. Build a one-shot diagnostic for one client (Claude connectors) that runs the known-cause checklist from outside and produces either the fix or an evidence report to attach to a bug report.
+- Why the score moved: frequency 4→5 (10 new operators in 7 days, long history), reachability 4→5 (all in one repo, each names their server), buildability 3→4 (a checklist of requests, no login automation, no upkeep of several client profiles). Intensity 4 and willingness to pay 3 unchanged.
+- New proof (all checked against issue bodies):
+  1. "ZERO requests to /mcp-server/http after either token exchange" — @b0red, 2026-11-19. https://github.com/anthropics/claude-ai-mcp/issues/1334
+  2. "Claude never sends any request to the MCP endpoint with the issued token" — @YuriSantosMamba, 2026-11-16 (12 comments). https://github.com/anthropics/claude-ai-mcp/issues/1320
+  3. "Our Cloudflare Worker logs show ZERO inbound requests from Anthropic's infrastructure during the Connect attempt" — @emcjp, 2026-11-17, Team plan. https://github.com/anthropics/claude-ai-mcp/issues/1323
+- Also this week: connector expires within hours, "It happens at least once a day" (https://github.com/anthropics/claude-ai-mcp/issues/1330); 5 of 41 calls never reached the server (https://github.com/anthropics/claude-ai-mcp/issues/1324); a 401 swallowed into a silent hang, "unacceptable for production tooling" (https://github.com/anthropics/claude-code/issues/111192).
+- Competitors re-checked: no request recorder or connector diagnostic found. MCPJam shipped OAuth discovery changes and harness packs this week, still development-time. Elva "MCP Monitor" is described as scheduled synthetic checks on remote MCP servers (date and depth unknown; check before building).
+- Vendor moves that shrink it: Claude Code, Codex and Copilot CLI each fixed a different MCP sign-in break this week, so some causes will disappear on their own.
+- MVP (weekend, about 10 hours): a command-line tool and a one-page web form. Input: the server URL. It sends the same sequence a Claude connector sends (unauthenticated probe, discovery documents, registration, token request shape) using the user agents reporters observed, checks each known cause, and prints a pass/fail list with the fix for each failure. Skip: accounts, monitoring, other clients.
+- Pricing guess (estimate): free checker to build an audience; $49 one-off for a full written report, or $29/month if monitoring is added later.
+- First 10 customers: the authors of this week's issues (@b0red, @YuriSantosMamba, @emcjp, @abzohur, @EitanJoseph, @Th0masLucke, @natkamcampaments, @jasonbain, @MehdiZare) plus each new report in that repo.
+- Message: "I ran a checklist against [server URL] that replays what a Claude connector sends. Result: [finding]. It's a small tool I'm building for exactly this 'token issued, no MCP request' problem. Want the full output?"
+- Cheapest test this week: do the checklist by hand with curl for five of the open issues and post the finding in each thread. If none of the five authors reply or confirm it helped, drop it.
+
+**WHAT WOULD KILL THIS IDEA?**
+- Most failures turn out to be inside Anthropic's connector service, where an outside checker can only say "not your fault". Two of this week's reports look like that.
+- Anthropic adds a connector debug log or a "test connection" report to the connector settings page.
+- Elva's MCP Monitor or MCPJam already does this check; confirm before writing code.
+- Operators take the free answer and never pay; there is still no statement of willingness to pay.
+
+**Ringcheck — unchanged at 18/25, evidence recurring (week 2).**
+- New regressions this week: a Codex desktop update removed the execution-location selector for Work users (👍11 plus six duplicate reports, https://github.com/openai/codex/issues/62907), local skills vanished from the slash menu (👍9, https://github.com/openai/codex/issues/62700), Copilot CLI above 1.0.107 broke bring-your-own-key use (https://github.com/github/copilot-cli/issues/5519).
+- Against it: vendors are adding self-checks. Claude Code now warns when managed-settings hooks fail to load and fixed a managed-settings startup failure; Copilot CLI is adding a settings "Problems" tab. These narrow the gap but still don't test a release before rollout.
+- Note: most of this week's regressions are in desktop apps, which a headless check can't cover.
+
+**Headroom — still a near-miss, pain recurring (week 2).**
+- New: an organisation reports "everyone in our organization on premium seats is seeing the same drop at the same time" (https://github.com/anthropics/claude-code/issues/110480).
+- Codex 0.171.0 now exposes rate limits in its status line, so Codex coverage is buildable.
+- No admin-side change from Anthropic or OpenAI. Whether Zest sends limit alerts is still unverified (site unreachable from here). OpenUsage, a single-user menu-bar meter, is another adjacent tool.
+
+### Recurring pains (count of weekly runs in which the theme appeared)
+
+| Theme | Weeks seen | This week |
+|---|---|---|
+| MCP sign-in and connector breakage | 2 | 10 operators; strongest signal of the week |
+| Client-update regressions | 2 | Codex desktop wave, Copilot CLI |
+| Opaque usage limits on paid seats | 2 | fewer reports than week 1, one org-wide |
+| Approval gates that fail open | 2 | openai-agents, gemini-cli, cline |
+| Self-hosted observability upgrade pain | 2 | one Langfuse report, 8 comments |
+| Runaway spend with no cap | 2 | one report |
+| Publisher verification queue | 1 | not seen this week |
+| Gateway budgets that don't enforce | 1 | not seen this week |
+
+### Killed this run
+
+| Idea | Why killed |
+|---|---|
+| Approval-policy tester for agent SDKs | Reports come mostly from one security reviewer filing across repos; maintainers fix in place. |
+| Endpoint-detection allowlist kit for agent CLIs | Single report. |
+| Registry health crawler | Three people already publish measurements; killed last week too. |
+
+---
+
 ## Run 2026-11-15
 
 Constraints: B2B only, solo developer, 5–10 h/week, under $500, no crypto/web3, no gambling/adult.
