@@ -2,6 +2,63 @@
 
 Every idea ever pitched or killed, so nothing is pitched twice. Newest run first.
 
+## Run 2026-11-29 (week 3)
+
+Evidence: about 1,100 issues opened 2026-11-22 to 2026-11-29 across 40 repos, read through GitHub search (bot-filed issues excluded); 12 verified records appended to `pains.csv` (ids `W3-…`). Market changes: [raw/2026-11-29-market-changes.md](raw/2026-11-29-market-changes.md).
+
+**No new idea cleared 18/25 this week, and no weekend build is recommended beyond what is already pitched.** The one new candidate scored 16.
+
+### New candidate, killed at 16/25: private benchmark from your own pull requests
+
+- Pitch: turn a team's merged pull requests into a private test set and re-run it whenever the model or agent version changes, to see whether the agent got worse on their own code.
+- Trigger: a wave of reports after GPT-6.2 that previously working agent workflows broke.
+  - "Explicit instructions repeatedly ignored." — @lycaos, 2026-11-23 (👍9, 14 comments). https://github.com/openai/codex/issues/63466
+  - "This effectively breaks previously functional agentic workflows and requires constant human intervention." — @shadowgrapher, 2026-11-24 (👍4, 7 comments). https://github.com/openai/codex/issues/63723
+  - "Executes only a small portion of the approved plan." — @adrianomedina-amssoft, 2026-11-23 (👍7, 7 comments). https://github.com/openai/codex/issues/63434
+- Score: frequency 4, intensity 4, willingness to pay 3, reachability 2, buildability 3.
+- Why killed:
+  - The people complaining want the vendor to fix the model; none asked for a way to measure it.
+  - Large companies build this in-house (Snowflake, ServiceNow) and an open-source template already exists (Everpure's Zulip-based benchmark; AWS published a how-to). No paid product for small teams was found, but the free route covers the need.
+  - Each run costs the customer real tokens, and a sealed, repeatable run environment is more than 20 hours of work.
+- What would revive it: three or more teams saying they chose or pinned a model based on their own measurements, or asking for such a tool.
+
+### Status changes to earlier ideas
+
+**Connector Doctor — 21/25, evidence recurring for a third week. Still the idea to test.**
+- This week: 41 issues with OAuth, connector or sign-in in the title across 12 repos. The loudest: a Google Drive connector regression, "This worked until the evening of November 23, 2026. I did not change anything on my side." (👍26, 21 comments, https://github.com/anthropics/claude-ai-mcp/issues/1357).
+- Operators are still asking the vendor to read its own logs for them: "Could you check where the flow stopped after the token exchange?" (https://github.com/anthropics/claude-ai-mcp/issues/1361).
+- Sign-in outage the vendor's status page missed: "status.atlassian.com shows "All Systems Operational" with no incidents." (👍5, https://github.com/atlassian/atlassian-mcp-server/issues/316).
+- Same class in another client: Azure DevOps MCP sign-in times out in Copilot Desktop while "The same server works in VS Code on the same Mac" (👍5, https://github.com/github/app/issues/6163).
+- Competitors: Anthropic shipped no connector debug feature. MCPJam now drives the real claude.ai web client as a test runtime and ingests production MCP traffic; it is one release away from this idea and is the main threat. Elva's MCP Monitor turned out to be uptime monitoring (handshake plus one optional tool call), reported at $100/month for the hosting plan it belongs to (unconfirmed).
+- Caveat that grew this week: the two loudest reports (Drive, Atlassian) were vendor-side failures. A checker can only tell those operators "it's them, not you".
+- Cheap addition suggested by the Atlassian report: a public page that probes the sign-in endpoints of the ten most-used remote MCP servers every few minutes. It would catch outages the vendors' status pages miss and bring the checker its audience.
+
+**Ringcheck — 18/25, unchanged, recurring for a third week.**
+- New hazards: Claude Code 2.1.331 says managed marketplaces will auto-update by default from 30 Nov, and 2.1.332 adds a hook event that makes older versions open a dialog at start if a shared settings file names it. Both break mixed-version fleets.
+- Desktop regressions continued: "Downgrading to an earlier release resolves the issue" (👍8, 12 comments, https://github.com/openai/codex/issues/63783).
+- No competing product and no staged-rollout feature found. A Nirmata post covers switching auto-updates off, not testing a release (unconfirmed).
+
+**Headroom — near-miss, slightly better.**
+- Pain recurred: "my 5-hour usage limit now fills up roughly twice as fast as before" (👍3, https://github.com/anthropics/claude-code/issues/111759).
+- Competitor check: OpenUsage alerts at set thresholds but is a single-user menu-bar app; no evidence that Zest sends limit alerts (both unconfirmed, sites unreachable). The team-alert gap looks open.
+- Still exposed to one admin-side change by Anthropic or OpenAI. None shipped this week.
+
+### Recurring pains (count of weekly runs in which the theme appeared)
+
+| Theme | Weeks seen | This week |
+|---|---|---|
+| MCP sign-in and connector breakage | 3 | 41 issues across 12 repos; top signal again |
+| Client-update regressions | 3 | Codex desktop start-up failures; mixed-version hazards |
+| Opaque usage limits on paid seats | 3 | three reports, low engagement |
+| Approval gates that fail open | 3 | crewAI, github-mcp-server |
+| Model upgrade breaks agent workflows | 2 | new as a named theme; GPT-6.2 wave |
+| Self-hosted observability upgrade pain | 2 | not seen this week |
+| Runaway spend with no cap | 2 | not seen this week |
+| Publisher verification queue | 1 | not seen since week 1; dropping |
+| Gateway budgets that don't enforce | 1 | not seen since week 1; dropping |
+
+---
+
 ## Run 2026-11-22 (week 2)
 
 Evidence: about 950 issues opened 2026-11-15 to 2026-11-22 across 30 repos, read through GitHub search; 16 verified records appended to `pains.csv` (ids `W2-…`). Market changes: [raw/2026-11-22-market-changes.md](raw/2026-11-22-market-changes.md).

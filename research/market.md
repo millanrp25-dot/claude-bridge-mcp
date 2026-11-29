@@ -2,6 +2,23 @@
 
 Running file. Updated each run; newest entry first. Full sourced detail for each run is in `raw/`.
 
+## Run 2026-11-29 (week 3)
+
+Detail and sources: [raw/2026-11-29-market-changes.md](raw/2026-11-29-market-changes.md). Confirmed items were read on the vendor's GitHub releases page; the rest come from search summaries.
+
+- **Anthropic** (unconfirmed unless noted): launched Claude Ship, agents that review, fix and approve pull requests (23 Nov); merged connectors and skills into one "plugins" page (23 Nov); announced Skills over MCP in beta (24 Nov; the Claude Code 2.1.332 release note is confirmed).
+- **Claude Code 2.1.331** (confirmed): managed marketplaces auto-update by default from 30 Nov.
+- **OpenAI**: Codex CLI 0.172.0 (confirmed) starts stdio MCP servers lazily and reports spend-limit errors by scope. The shared ChatGPT and Codex allowance is still due in December with no published sizes.
+- **Google** (unconfirmed): Workspace MCP servers and a Cloud Agent Gateway reached general availability; agents must use them for Workspace access from February 2027.
+- **Vercel** (unconfirmed): agents can manage AI Gateway routing and budgets through Vercel's MCP server.
+- **MCPJam** (confirmed): drives Claude web and ChatGPT web as test runtimes; ingests production MCP traffic.
+- **GitHub**: Copilot CLI 1.0.117 (confirmed) adds a managed certificate setting and fixes hook and MCP approval scoping.
+- **Funding and deals**: nothing in the niche inside the window. Elastic's agreement to acquire HoneyHive (19 Nov) fell just before it. AWS re:Invent starts 30 Nov.
+
+Reading: platform owners keep absorbing governance (Google's gateway joins Microsoft's from last week), and MCPJam is moving from development tool toward production testing.
+
+Market to stop watching: **LLM observability and evals**. Six independents have been acquired this year, the self-hosting complaints stopped recurring, and the one eval idea examined this week is covered by free templates.
+
 ## Run 2026-11-22 (week 2)
 
 Detail and sources: [raw/2026-11-22-market-changes.md](raw/2026-11-22-market-changes.md). Items marked confirmed were read on the vendor's GitHub releases page; the rest come from search summaries.
