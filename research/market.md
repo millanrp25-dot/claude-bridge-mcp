@@ -2,6 +2,23 @@
 
 Running file. Updated each run; newest entry first. Full sourced detail for each run is in `raw/`.
 
+## Run 2026-12-06 (week 4)
+
+Detail and sources: [raw/2026-12-06-market-changes.md](raw/2026-12-06-market-changes.md). Confirmed items were read on the vendor's GitHub releases page; everything else (all AWS, Cursor, funding and pricing items) comes from search summaries.
+
+- **Cursor renamed Grok Build** (30 Nov, unconfirmed): `@Cursor` integrations in Slack, GitHub, Linear and Jira must switch to `@Build` from 7 Dec. No confirmed price change.
+- **AWS re:Invent** (30 Nov–4 Dec, unconfirmed): IAM identities for agents (preview); Greenlight, policy enforcement outside the agent (preview); AgentCore connections, an admin-approved tool catalog over MCP (public preview); a WAF rule group for MCP traffic; per-agent cost visibility. No prices found.
+- **Anthropic** (confirmed): Claude Code 2.1.333–2.1.337. `claude mcp add --web` adds a remote MCP server as a claude.ai connector from the terminal; hooks saved in the Enterprise Admin Console now apply to seats; a config pre-check for the gateway; auto-compact default cut to about 400K tokens (reported by users).
+- **OpenAI** (confirmed): Codex CLI 0.174.0 shows live usage, rate limits and quota plan in `/status`. The shared ChatGPT and Codex allowance is not established as started; sizes still unpublished.
+- **GitHub** (confirmed): Copilot CLI 1.0.120–1.0.121 adds `/limits predict` and a retry for MCP sign-in from the failure screen.
+- **MCPJam** (confirmed): v3.26.1–v3.28.0 focus on evals, recorded sessions and directory-submission packs.
+- **Funding and deals** (all unconfirmed): Cognition more than $3bn at $78bn (3 Dec); Kernel, cloud browsers for agents, $60M Series B (1 Dec); Ora, agent-usable websites, $75M (2 Dec); F5 agrees to buy Zenity, agent security, for about $700M (3 Dec).
+- Nothing dated inside the week found for Google, Vercel or Cloudflare.
+
+Reading: AWS now sells agent identity, policy enforcement and a managed tool catalog, joining Microsoft and Google. Governance is a platform feature at all three clouds. Vendors keep improving limit and sign-in messages inside their own clients, but none exposes why a connector failed to the server's operator.
+
+Market to stop watching: **browser infrastructure for agents** (cloud browsers, agent-ready web). Two rounds totalling $135M in one week (unconfirmed), capital-heavy, and no recurring complaint in four weeks that a solo builder could address.
+
 ## Run 2026-11-29 (week 3)
 
 Detail and sources: [raw/2026-11-29-market-changes.md](raw/2026-11-29-market-changes.md). Confirmed items were read on the vendor's GitHub releases page; the rest come from search summaries.

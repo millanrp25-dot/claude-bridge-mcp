@@ -2,6 +2,70 @@
 
 Every idea ever pitched or killed, so nothing is pitched twice. Newest run first.
 
+## Run 2026-12-06 (week 4)
+
+Evidence: 1,085 issues opened 2026-11-29 to 2026-12-06 across 38 repos, read through GitHub search (bot-filed issues excluded); 17 verified records appended to `pains.csv` (ids `W4-…`). Market changes: [raw/2026-12-06-market-changes.md](raw/2026-12-06-market-changes.md).
+
+**No new idea cleared 18/25 this week.** Two new candidates were scored and killed. The weekend recommendation is a test of an idea already on file (Connector Doctor), not a new pitch.
+
+### New candidates, killed
+
+**Agent attribution switch for audit trails — 12/25.**
+- Pitch: let a supervised agent's changes in Jira (and similar tools) be recorded under the approving person, or clearly under the agent, by choice.
+- Trigger: "The audit trail names the wrong author." — @qfag-mara, 2026-12-02 (👍7, 1 comment). https://github.com/atlassian/atlassian-mcp-server/issues/327
+- Score: frequency 2, intensity 3, willingness to pay 2, reachability 3, buildability 2.
+- Why killed: one report in four weeks; attribution is decided inside the vendor's own server, so an outsider cannot change it; AWS announced per-agent identities this week (unconfirmed), which is the big-player version.
+
+**Allowlist manager for browser agents — 11/25.**
+- Pitch: tell teams which business sites their browser agent is blocked from, and route around the block.
+- Trigger: Claude in Chrome began refusing all of amazon.com on 5 Dec. "so there is nothing the user can change." — @jesseeby, 2026-12-05 (👍67, 76 comments). https://github.com/anthropics/claude-code/issues/114233
+- Score: frequency 2, intensity 5, willingness to pay 2, reachability 1, buildability 1.
+- Why killed: the loudest complaint of the week, but the block is server-side at the vendor; the only fix is theirs, and "routing around" a safety block is not a product to build. Likely fixed or explained within days.
+
+### Status changes to earlier ideas
+
+**Connector Doctor — 21/25, evidence recurring for a fourth week. Still the idea to test; a cheaper test now exists.**
+- This week: 22 new issues in anthropics/claude-ai-mcp alone, and 92 issues across 28 repos with OAuth, connector, sign-in, login or auth in the title (a wider match than last week's 41, so the two counts are not comparable).
+- A repeatable failure pattern appeared twice in five days, both on WordPress-hosted servers: sign-in succeeds, then Claude never asks for the token.
+  - "After the redirect, no request from Anthropic IPs ever reaches the token endpoint" — @valentina4265, 2026-12-05. https://github.com/anthropics/claude-ai-mcp/issues/1396
+  - "The same plugin/config connects fine on another of our sites (komuniki.io); this one (hosted at cdmon, Spain) never completes." — @Alocin82, 2026-12-01 (4 comments). https://github.com/anthropics/claude-ai-mcp/issues/1380
+  - Neither got a vendor reply. The second was closed by its author after routing through a third-party relay; the only diagnosis came from another user guessing at a host firewall. That guess is exactly what a checker would test.
+- Upstream changes broke working connectors with nothing for the user to adjust: "Reconnecting or revoking the Google grant does not help, and there is no scopes field on custom connectors to add it." (👍2, https://github.com/anthropics/claude-ai-mcp/issues/1374); "The same connectors, same account, worked on 2026-11-30." (👍2, https://github.com/anthropics/claude-ai-mcp/issues/1378).
+- Competitors: Anthropic shipped no connector debug log or test-connection feature. MCPJam v3.26.1–v3.28.0 went toward evals, recorded sessions and directory-submission packs; nothing on diagnosing a claude.ai connector failure or on scheduled checks (two long release lists were summarised, so a bullet may have been missed). No public sign-in status page found.
+- New this week: Claude Code 2.1.335 adds `claude mcp add --web`, which adds a remote server as a claude.ai connector from the terminal (paid plans). Untested, but it may be a scriptable way to trigger the real claude.ai flow, which was the hardest part of the MVP.
+- Caveat unchanged: several of the week's failures (Google Docs scope, GitHub header) were client- or vendor-side. For those the checker can only say "it's them, not you".
+
+**Ringcheck — 18/25, unchanged, recurring for a fourth week. Vendor is edging closer.**
+- This week's breakages on update: "Rolling back to 1.4.3 restores gateway sign-in on the same Mac." (👍6, https://github.com/github/app/issues/6291); Codex desktop refused to start conversations after a bundled-CLI update, "The Codex interface in the ChatGPT macOS desktop app is completely unusable." (👍26, 51 comments, at least 11 reports, https://github.com/openai/codex/issues/64838); "There was no notice, and I found no release note or setting for the change." (👍4, 6 comments, https://github.com/anthropics/claude-code/issues/113588).
+- Silent default change: auto-compact cut from about 1M to about 400K tokens, "The only notice was a one-line startup banner." (👍5, https://github.com/anthropics/claude-code/issues/113413).
+- New hazard for fleets: from 2.1.336, hooks already saved in the Enterprise Admin Console start applying when a seat upgrades.
+- Vendor movement: Anthropic added a config pre-check, but only for its gateway (`claude gateway --check config`), and extended `claude plugin validate`. No staged rollout, no new version pinning, no competing product found.
+- Weakness unchanged: most of this week's loud regressions were in desktop apps, which a GitHub Action running the CLI would not have caught.
+
+**Headroom — near-miss, unchanged.**
+- Pain recurred: "Local ccusage logs confirm daily token volume and model usage did not increase." (👍3, https://github.com/anthropics/claude-code/issues/113511); on OpenAI's shared limits, "You are effectively penalizing users for thinking before writing code." (👍2, https://github.com/openai/codex/issues/65809).
+- Nothing changed on the admin side at Anthropic or OpenAI. Codex, Claude Code and Copilot CLI all improved the limit display in the individual's terminal.
+- Three third-party team usage tools surfaced that were not on file: TokenNibbler, UseJunction, Fastero (all unconfirmed, sites not read). With Zest that makes four possible competitors; the gap looks less open than last week. To check next run before any further work.
+
+### Recurring pains (count of weekly runs in which the theme appeared)
+
+| Theme | Weeks seen | This week |
+|---|---|---|
+| MCP sign-in and connector breakage | 4 | 22 new issues in Anthropic's connector repo; top signal again |
+| Client-update regressions | 4 | Codex desktop (51 comments), Copilot Desktop, Claude desktop, silent default change |
+| Opaque usage limits on paid seats | 4 | two reports, low engagement |
+| Approval gates that fail open | 4 | crewAI async hooks, OpenCode `.env` policy |
+| Model upgrade breaks agent workflows | 3 | one request to keep the older model series |
+| Self-hosted observability upgrade pain | 2 | not seen for two weeks; dropping |
+| Runaway spend with no cap | 2 | not seen for two weeks; dropping |
+| Paid seat unusable: "model at capacity" | 1 | new; at least 8 Codex reports, one on a $500/month plan |
+| Browser agent blocked from own business sites | 1 | new; 👍67, one vendor-side incident |
+| Agent actions misattributed in audit history | 1 | new; one report |
+| Publisher verification queue | 1 | not seen since week 1; dropped |
+| Gateway budgets that don't enforce | 1 | not seen since week 1; dropped |
+
+---
+
 ## Run 2026-11-29 (week 3)
 
 Evidence: about 1,100 issues opened 2026-11-22 to 2026-11-29 across 40 repos, read through GitHub search (bot-filed issues excluded); 12 verified records appended to `pains.csv` (ids `W3-…`). Market changes: [raw/2026-11-29-market-changes.md](raw/2026-11-29-market-changes.md).
