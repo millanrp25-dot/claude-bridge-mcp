@@ -2,6 +2,70 @@
 
 Every idea ever pitched or killed, so nothing is pitched twice. Newest run first.
 
+## Run 2026-12-13 (week 5)
+
+Evidence: 1,026 issues opened 2026-12-06 to 2026-12-13 across 37 repos, read through GitHub search (bot-filed issues excluded); 18 verified records appended to `pains.csv` (ids `W5-…`). Market changes: [raw/2026-12-13-market-changes.md](raw/2026-12-13-market-changes.md).
+
+**No new idea cleared 18/25 this week (third week running).** One earlier idea was killed (Headroom), one lost part of its plan to a competitor found late (Connector Doctor), and one had its strongest week of evidence (Ringcheck).
+
+### New candidate, killed at 9/25: account failover for capacity errors and limits
+
+- Pitch: keep a fleet of agent sessions running by switching accounts or models when one hits "at capacity" or a weekly limit.
+- Trigger: "five working agents sat on that dialog for about an hour and three quarters before I noticed." — @michael-hewitt, 2026-12-09 (👍2). https://github.com/anthropics/claude-code/issues/115914 ; "I tested five ChatGPT accounts. Four accounts are affected, while one account works normally." — @hackettk, 2026-12-09 (👍3, 22 comments). https://github.com/openai/codex/issues/66603
+- Score: frequency 3, intensity 4, willingness to pay 0-1, reachability 2, buildability 1 (about 9 to 10).
+- Why killed: rotating accounts to get round a vendor's limits is against the spirit, and probably the letter, of the subscription terms; the vendor can break it at any time; the capacity errors are a vendor outage that will be fixed or explained.
+
+### Not a new idea: managed settings that don't reach seats (folded into Ringcheck)
+
+- "The change applies only after a full restart of Claude Desktop." — @yoavshaked-byte, 2026-12-09 (👍12). https://github.com/anthropics/claude-code/issues/115748
+- "Some sessions emit only the app's own resource attributes." — same author, 2026-12-09 (👍12, 2 comments). https://github.com/anthropics/claude-code/issues/115747
+- "cannot get different settings from the same gateway." — @paaxel, 2026-12-09 (3 comments). https://github.com/BerriAI/litellm/issues/57503
+- This is the same buyer and the same job as Ringcheck (an admin proving that policy is in force on every seat), so it is recorded as a possible second check for Ringcheck, not pitched separately. Two of the three quotes are from one person.
+
+### Status changes to earlier ideas
+
+**Ringcheck — 18/25, recurring for a fifth week; strongest evidence so far. This week's suggested test.**
+- Claude Code 2.1.339–2.1.346 (7–11 Dec, release notes read) changed admin-facing behaviour at least six times in five days:
+  - 2.1.345, marked breaking: invalid managed `sandbox` values "can restrict commands or stop startup".
+  - 2.1.341 made MDM rules able to stop startup; 2.1.345 partly reversed one of them.
+  - 2.1.346: `claude mcp get` now redacts secrets, which breaks scripts that read them.
+  - 2.1.339: HTTP hooks behind a company proxy now need each host listed in the sandbox allowlist.
+- User reports: "Prompts written around previews now fail on their first attempt, with no deprecation period, warning or fallback." (👍9, 12 comments, https://github.com/anthropics/claude-code/issues/115029); Codex CLI 0.176.0 "consistently crashes with an illegal instruction" on older CPUs (👍11, 18 comments, at least 7 reports, https://github.com/openai/codex/issues/66930).
+- Vendor movement: `claude doctor` now lists invalid managed sandbox values. Still no staged rollout, no new version pinning, no competing product found.
+- Weaknesses unchanged: 18/25 is the bare minimum; the vendor adds a check most weeks; desktop-app regressions are out of reach of a CLI test.
+
+**Connector Doctor — lowered from 21 to 20/25 (my estimate: reachability 4 to 3). Recurring for a fifth week, but a competitor I had missed holds part of the plan.**
+- Missed for four weeks: **MCP Canary** (mcpcanary.com; unconfirmed, site unreachable from here). Reported as scheduled checks that call a real tool and email on failure, Pro $49 a month, and a public status page for 289 remote MCP servers with "sign-in health". It appears in a list added in October, so it existed before this job's first run; my name searches did not find it. Others surfaced alongside: Nexio Watch, AliveMCP (both unconfirmed).
+- Effect: the public sign-in status page I suggested in week 3 already exists. Drop it. The $49 price point is also occupied.
+- What is still open, as far as the evidence shows: MCP Canary checks as a generic client from outside, so it does not say why claude.ai in particular failed. This week's reports are of exactly that kind: "No notifications/initialized, tools/list, GET or DELETE ever follows." (10 comments, https://github.com/anthropics/claude-ai-mcp/issues/1401). 21 new issues in Anthropic's connector repo.
+- `claude mcp add --web`: the docs are summarised as covering usage errors only, not why claude.ai failed (unconfirmed). Last week's hope that it is a ready-made probe looks weaker; still untested.
+- Other clients are closing their own version of the gap: Copilot CLI's prerelease shows server-provided explanations when adding a remote MCP server fails. Anthropic has no equivalent.
+- Same class in other clients this week: "Sign in again from the app does not fix it." (https://github.com/github/app/issues/6581); "every `tools/call` 401s, and the user loops forever" (https://github.com/cline/cline/issues/16009).
+- Before any build: get mcpcanary.com read (it needs network access this environment lacks) and confirm what its sign-in check covers.
+
+**Headroom — killed.**
+- The team view exists. TokenNibbler: a manager sees plan use and limit hits per account, Team $10 per user a month. UseJunction's site claims a team table of each person's 5-hour and weekly limit use. Zest keeps limit meters per session. (All unconfirmed vendor claims; none is shown to send alerts.)
+- Pain still recurs ("In some cases, just 2–3 prompts exhaust the 5-hour limit.", https://github.com/openai/codex/issues/66813), but "alerts on top of a view others already sell at $10 a seat" is a feature, not a product.
+- OpenAI raised included usage threefold on the new model this week (unconfirmed), which also changes the pain.
+
+### Recurring pains (count of weekly runs in which the theme appeared)
+
+| Theme | Weeks seen | This week |
+|---|---|---|
+| MCP sign-in and connector breakage | 5 | 21 new issues in Anthropic's connector repo; 52 auth-titled issues across 20 repos |
+| Client-update regressions | 5 | six admin-facing changes in Claude Code in five days; Codex 0.176.0 crash; Codex desktop (56 comments) |
+| Opaque usage limits on paid seats | 5 | six reports, low engagement each |
+| Approval gates that fail open | 4 | one weak report (VS Code, 👍1); no record added |
+| Model upgrade breaks agent workflows | 3 | not seen; GPT-6.3 launched 11 Dec, watch next week |
+| Paid seat unusable: "model at capacity" | 2 | at least 11 Codex reports, up from 8 |
+| Managed settings not reliably applied to seats | 1 | new; 👍12 twice, one author, plus one gateway request |
+| Browser agent blocked from own business sites | 1 | not seen this week |
+| Agent actions misattributed in audit history | 1 | not seen this week |
+| Self-hosted observability upgrade pain | 2 | not seen for three weeks; dropped |
+| Runaway spend with no cap | 2 | not seen for three weeks; dropped |
+
+---
+
 ## Run 2026-12-06 (week 4)
 
 Evidence: 1,085 issues opened 2026-11-29 to 2026-12-06 across 38 repos, read through GitHub search (bot-filed issues excluded); 17 verified records appended to `pains.csv` (ids `W4-…`). Market changes: [raw/2026-12-06-market-changes.md](raw/2026-12-06-market-changes.md).

@@ -2,6 +2,22 @@
 
 Running file. Updated each run; newest entry first. Full sourced detail for each run is in `raw/`.
 
+## Run 2026-12-13 (week 5)
+
+Detail and sources: [raw/2026-12-13-market-changes.md](raw/2026-12-13-market-changes.md). Confirmed items were read on GitHub release pages; funding, pricing, OpenAI, Anthropic-product and third-party-tool items come from search summaries.
+
+- **OpenAI** (unconfirmed): GPT-6.3 Astra released 11 Dec in ChatGPT, Codex and the API, with three times the included Astra usage on Plus, Pro and Business. Codex CLI 0.177.0–0.177.4 (confirmed) makes it the default and exports OpenTelemetry through the managed gateway. The shared ChatGPT and Codex allowance is still not established as live for everyone; no sizes published.
+- **Anthropic**: Claude Code 2.1.339–2.1.346 (confirmed): `lockedEffortLevel`, invalid managed `sandbox` values now enforced (breaking), per-request cost in OpenTelemetry, `claude mcp get` redacts secrets. Claude Tag in Slack generally available (8 Dec) and Claude Duet out of preview (10 Dec) (both unconfirmed).
+- **GitHub** (confirmed): Copilot CLI 1.0.125; a prerelease shows server-provided explanations when adding a remote MCP server fails.
+- **MCPJam** (confirmed): v3.29.0–v3.30.0, Python SDK 1.0.0 and more OAuth conformance checks.
+- **Found late, not new**: MCP Canary, scheduled MCP server checks at $49 a month with a public status page for 289 servers (unconfirmed). TokenNibbler ($10 per user a month) and UseJunction, team views of coding-agent seat usage and limits (unconfirmed).
+- **Funding** (all unconfirmed): Encore, about $7M for coding agents deploying to a company's own cloud (9 Dec); Viktor $100M Series B and Concept $18M seed, both adjacent.
+- Nothing dated inside the week found for Google, Cloudflare, AWS or Grok Build, and no acquisition or shutdown in the niche. No report tied breakage to the `@Cursor` to `@Build` switch on 7 Dec.
+
+Reading: the week's news was a model release and a burst of admin-facing changes in Claude Code. Two small tools found late show that both "monitor my MCP server" and "show my team's limits" already have sellers at $10 to $49 a month.
+
+Market to stop watching: **usage and limit trackers for coding-agent seats**. At least three sellers (TokenNibbler, UseJunction, Zest) plus single-user apps, prices as low as $10 a seat, and vendors improve their own meters in most releases.
+
 ## Run 2026-12-06 (week 4)
 
 Detail and sources: [raw/2026-12-06-market-changes.md](raw/2026-12-06-market-changes.md). Confirmed items were read on the vendor's GitHub releases page; everything else (all AWS, Cursor, funding and pricing items) comes from search summaries.
